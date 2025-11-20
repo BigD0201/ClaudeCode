@@ -1,0 +1,242 @@
+/* Dancing Cat Container Styles */
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2rem;
+}
+
+.cat-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 250px;
+  height: 250px;
+}
+
+.cat-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+  will-change: transform;
+}
+
+/* Dancing Animation */
+.cat-wrapper.dancing .cat-image {
+  animation:
+    dance-bounce 0.6s ease-in-out infinite,
+    dance-rotate 2s ease-in-out infinite,
+    dance-sway 1.5s ease-in-out infinite;
+}
+
+/* Keyframe Animations */
+
+/* Bounce effect - jumping up and down */
+@keyframes dance-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.05);
+  }
+}
+
+/* Rotation effect */
+@keyframes dance-rotate {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Sway effect - side to side movement */
+@keyframes dance-sway {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  33% {
+    transform: translateX(-15px);
+  }
+  66% {
+    transform: translateX(15px);
+  }
+}
+
+/* Spin animation (alternative) */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulse animation (alternative) */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Keyboard Hint Styles */
+.keyboard-hint {
+  color: white;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: -1.5rem;
+}
+
+.keyboard-hint kbd {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Control Button Styles */
+.control-button {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.control-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* GPU Acceleration for better performance */
+.cat-wrapper.dancing .cat-image {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Responsive Design */
+
+/* Mobile devices (up to 768px) */
+@media (max-width: 768px) {
+  .dancing-cat-container {
+    gap: 2rem;
+    padding: 1rem;
+  }
+
+  .cat-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+
+  .control-button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+
+  .app-title {
+    font-size: 2rem !important;
+  }
+
+  /* Reduce bounce distance for mobile */
+  @keyframes dance-bounce {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-20px) scale(1.05);
+    }
+  }
+
+  /* Reduce sway distance for mobile */
+  @keyframes dance-sway {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    33% {
+      transform: translateX(-10px);
+    }
+    66% {
+      transform: translateX(10px);
+    }
+  }
+}
+
+/* Tablets (769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .cat-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .control-button {
+    padding: 0.9rem 2.2rem;
+    font-size: 1.1rem;
+  }
+
+  .app-title {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* Desktop (1025px and above) */
+@media (min-width: 1025px) {
+  .cat-wrapper {
+    width: 250px;
+    height: 250px;
+  }
+
+  .control-button {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+/* Touch device optimization */
+@media (hover: none) and (pointer: coarse) {
+  .control-button:hover {
+    transform: none;
+  }
+
+  .control-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cat-wrapper.dancing .cat-image {
+    animation: none;
+  }
+
+  .control-button {
+    transition: none;
+  }
+}
